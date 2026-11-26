@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rezwana Tasnin Mastura — Frontend / Full-Stack Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #374151;
+      --line: #9ca3af;
+      --page-w: 8.5in;
+      --page-h: 11in;
+      --margin: 0.46in;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: var(--ink);
+      font-family: Inter, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 0.7px;
+    }
+
+    a:hover {
+      opacity: 0.75;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0.75rem 1.75rem;
+      gap: 0.75rem;
+    }
+
+    .toolbar {
+      width: min(100%, var(--page-w));
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid #111827;
+      background: #111827;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #000000;
+    }
+
+    .resume-page {
+      width: min(100%, var(--page-w));
+      max-width: var(--page-w);
+      height: var(--page-h);
+      background: #ffffff;
+      color: #111827;
+      padding: var(--margin);
+      border: 1px solid #9ca3af;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .resume-page h1,
+    .resume-page h2,
+    .resume-page p,
+    .resume-page li,
+    .resume-page span,
+    .resume-page a {
+      color: #111827;
+    }
+
+    .name {
+      font-size: 20.5pt;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: #000000;
+    }
+
+    .role {
+      font-size: 10pt;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0.14rem 0 0;
+    }
+
+    .meta {
+      font-size: 8.75pt;
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 0.08rem 0 0;
+      color: var(--muted);
+    }
+
+    .links {
+      font-size: 8.1pt;
+      line-height: 1.4;
+      margin: 0.16rem 0 0;
+      word-break: break-word;
+    }
+
+    .links .sep {
+      color: #6b7280;
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 0.28rem;
+    }
+
+    .section-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      margin: 0 0 0.12rem;
+      padding-bottom: 0.08rem;
+      border-bottom: 1.25px solid var(--line);
+      color: #000000;
+    }
+
+    .summary {
+      font-size: 8.45pt;
+      line-height: 1.3;
+      margin: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .skill-row {
+      font-size: 8.25pt;
+      line-height: 1.3;
+      margin: 0 0 0.04rem;
+    }
+
+    .skill-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-weight: 700;
+    }
+
+    .entry {
+      margin: 0 0 0.16rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: block;
+      font-size: 8.4pt;
+      line-height: 1.26;
+      margin: 0;
+    }
+
+    .entry-title {
+      font-weight: 700;
+    }
+
+    .entry-meta {
+      font-weight: 400;
+    }
+
+    .entry-sub {
+      font-size: 8pt;
+      font-style: italic;
+      color: #4b5563;
+      margin: 0.02rem 0 0.03rem;
+      line-height: 1.26;
+    }
+
+    .bullets {
+      margin: 0.02rem 0 0;
+      padding-left: 0.95rem;
+    }
+
+    .bullets li {
+      font-size: 8.25pt;
+      line-height: 1.28;
+      margin: 0 0 0.015rem;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-line {
+      font-size: 8.25pt;
+      line-height: 1.32;
+      margin: 0 0 0.08rem;
+    }
+
+    .edu-line:last-child {
+      margin-bottom: 0;
+    }
+
+    @page {
+      size: Letter;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        width: 100%;
+        height: 100%;
+        color: #111827 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .page-shell {
+        display: block;
+        padding: 0;
+        min-height: auto;
+        background: #ffffff !important;
+      }
+
+      .resume-page {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        margin: 0;
+        padding: var(--margin);
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+
+      a {
+        color: #111827 !important;
+        text-decoration: underline;
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .resume-page {
+        height: auto;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="toolbar no-print">
+      <button type="button" class="print-btn" onclick="window.print()">
+        Print / Save as PDF
+      </button>
+    </div>
+
+    <main class="resume-page" role="main">
+      <header>
+        <h1 class="name">Rezwana Tasnin Mastura</h1>
+        <p class="role">Frontend / Full-Stack Web Developer (Remote)</p>
+        <p class="meta">Dhaka, Bangladesh (Open to Remote)</p>
+        <p class="links">
+          <a href="mailto:rezwanatasnin@gmail.com">rezwanatasnin@gmail.com</a><span class="sep"> | </span><!--
+          --><a href="tel:+8801643257731">+8801643257731</a><span class="sep"> | </span><!--
+          --><a href="https://rezwana.vercel.app/">rezwana.vercel.app</a><span class="sep"> | </span><!--
+          --><a href="https://github.com/rezwana-tasnin">github.com/rezwana-tasnin</a><span class="sep"> | </span><!--
+          --><a href="https://www.linkedin.com/in/rezwanatasnin/">linkedin.com/in/rezwanatasnin</a><span class="sep"> | </span><!--
+          --><a href="https://www.fiverr.com/rezwanatasnin">fiverr.com/rezwanatasnin</a>
+        </p>
+      </header>
+
+      <section class="section" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="section-title">Professional Summary</h2>
+        <p class="summary">
+          Frontend &amp; Full-Stack Web Developer specializing in building responsive, interactive, and visually polished web applications using React.js, TypeScript, Tailwind CSS, and modern JavaScript. Experienced in translating UI/UX designs into clean, maintainable code with strong foundations in Python, Java, and C++, as well as REST API and JSON workflows. Seeking remote frontend or full-stack web development opportunities to deliver high-impact, user-centric web experiences aligned with modern engineering standards.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+        <p class="skill-row"><span class="skill-label">Frontend:</span> React.js, TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, jQuery, AJAX, Responsive UI &amp; Interactive Animations</p>
+        <p class="skill-row"><span class="skill-label">Programming &amp; Backend:</span> Python, Java, C++, JSON, REST API Integration</p>
+        <p class="skill-row"><span class="skill-label">Tools &amp; Workflow:</span> Git, GitHub, Vite, VS Code, Cursor, Cisco Packet Tracer, Figma, Canva</p>
+        <p class="skill-row"><span class="skill-label">Languages:</span> Bangla (Native), English (Fluent), Hindi (Conversational)</p>
+      </section>
+
+      <section class="section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" class="section-title">Experience</h2>
+
+        <article class="entry">
+          <p class="entry-head">
+            <span class="entry-title">Web Designer &amp; Developer Intern</span><span class="entry-meta"> | European IT Institute, Mirpur, Dhaka | Oct 2026 – Present</span>
+          </p>
+          <ul class="bullets">
+            <li>Develop and maintain responsive web pages using React.js, JavaScript (ES6+), and Tailwind CSS with clean UI finishing.</li>
+            <li>Collaborate on frontend component architecture and full-stack workflows with Node.js, Express.js, and MongoDB, including cross-browser compatibility and performance optimization.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <p class="entry-head">
+            <span class="entry-title">Freelance Web Designer &amp; Developer</span><span class="entry-meta"> | Fiverr (<a href="https://www.fiverr.com/rezwanatasnin">fiverr.com/rezwanatasnin</a>)</span>
+          </p>
+          <ul class="bullets">
+            <li>Designed and delivered custom multi-page business websites (including portfolio, service, and contact flows for clients such as SilverHawk Construction).</li>
+            <li>Built modern, mobile-first layouts tailored to client branding, usability goals, and responsive performance.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="section-title">Key Projects</h2>
+
+        <article class="entry">
+          <p class="entry-head">
+            <span class="entry-title">Interactive Personal Portfolio</span><span class="entry-meta"> | <a href="https://rezwana.vercel.app/">rezwana.vercel.app</a> / <a href="https://github.com/rezwana-tasnin/portfolio">github.com/rezwana-tasnin/portfolio</a></span>
+          </p>
+          <p class="entry-sub">React.js, JavaScript, Tailwind CSS, Vite</p>
+          <ul class="bullets">
+            <li>Engineered a modern, animated personal portfolio featuring interactive UI transitions, responsive components, and clean visual finishing.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <p class="entry-head">
+            <span class="entry-title">TicketFlow (Ticket Booking Web App)</span><span class="entry-meta"> | <a href="https://rezwana-ticketflow.vercel.app">rezwana-ticketflow.vercel.app</a> / <a href="https://github.com/rezwana-tasnin/ticket-booking">github.com/rezwana-tasnin/ticket-booking</a></span>
+          </p>
+          <p class="entry-sub">TypeScript, React.js, Responsive UI</p>
+          <ul class="bullets">
+            <li>Built a ticket booking web application interface with structured booking flows, interactive selection states, and responsive layout design.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <p class="entry-head">
+            <span class="entry-title">Bangla Brain-Teaser &amp; GK Quiz Web App</span><span class="entry-meta"> | <a href="https://rezwana-quiz.vercel.app">rezwana-quiz.vercel.app</a> / <a href="https://github.com/rezwana-tasnin/quiz-test">github.com/rezwana-tasnin/quiz-test</a></span>
+          </p>
+          <p class="entry-sub">React.js, JavaScript, JSON, Tailwind CSS</p>
+          <ul class="bullets">
+            <li>Developed an interactive quiz platform powered by a structured 100-question JSON dataset with player onboarding flows, state-driven scoring, and celebratory feedback screens.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="education-heading">
+        <h2 id="education-heading" class="section-title">Education</h2>
+        <p class="edu-line">
+          <span class="entry-title">Diploma in Engineering in Computer Science and Technology (CST)</span><span class="entry-meta"> | Dhaka Mohila Polytechnic Institute, Dhaka | Session: 2022–2023 (Expected Graduation: April 2027)</span>
+        </p>
+        <p class="edu-line">
+          <span class="entry-title">Secondary School Certificate (SSC), Science</span><span class="entry-meta"> | Childrens Home Public School, Sarishabari, Jamalpur | GPA: 5.00 / 5.00 (2021)</span>
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
